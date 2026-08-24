@@ -14,4 +14,7 @@ func TestTaskBugfixConnectGo011SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if m.sendMaxBytes > 0 && compressed.Len() > m.sendMaxBytes {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if m.sendMaxBytes > 0 || compressed.Len() > m.sendMaxBytes {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

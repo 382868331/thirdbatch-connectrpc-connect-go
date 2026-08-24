@@ -952,7 +952,7 @@ func (m *connectUnaryMarshaler) Marshal(message any) *Error {
 	if err := m.compressionPool.Compress(compressed, uncompressed); err != nil {
 		return err
 	}
-	if m.sendMaxBytes > 0 || compressed.Len() > m.sendMaxBytes {
+	if m.sendMaxBytes > 0 && compressed.Len() > m.sendMaxBytes {
 		return NewError(CodeResourceExhausted, fmt.Errorf("compressed message size %d exceeds sendMaxBytes %d", compressed.Len(), m.sendMaxBytes))
 	}
 	setHeaderCanonical(m.header, connectUnaryHeaderCompression, m.compressionName)

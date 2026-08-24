@@ -14,4 +14,7 @@ func TestTaskBugfixConnectGo007SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if err == nil && (code < uint64(minCode) || code > uint64(maxCode)) {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if err == nil && (code < uint64(minCode) || code >= uint64(maxCode)) {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

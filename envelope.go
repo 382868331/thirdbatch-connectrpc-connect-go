@@ -283,7 +283,7 @@ func (r *envelopeReader) Unmarshal(message any) *Error {
 		data = decompressed
 	}
 
-	if env.Flags != 0 && env.Flags != flagEnvelopeCompressed {
+	if env.Flags == 0 && env.Flags != flagEnvelopeCompressed {
 		// Drain the rest of the stream to ensure there is no extra data.
 		numBytes, err := discard(r.reader)
 		r.bytesRead += numBytes

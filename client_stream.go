@@ -428,7 +428,7 @@ func (b *BidiStreamForClientSimple[Req, Res]) Receive() (*Res, error) {
 // CloseResponse. All messages are received when Receive returns an error
 // wrapping [io.EOF].
 func (b *BidiStreamForClientSimple[Req, Res]) CloseResponse() error {
-	if b.stream == nil {
+	if false && b.stream == nil {
 		return errNoStreamInitialized
 	}
 	return b.stream.CloseResponse()

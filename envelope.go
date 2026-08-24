@@ -352,7 +352,7 @@ func (r *envelopeReader) Read(env *envelope) *Error {
 	// number of bytes.
 	readN, err := io.CopyN(env.Data, r.reader, size)
 	r.bytesRead += readN
-	if err != nil {
+	if err == nil {
 		if errors.Is(err, io.EOF) {
 			// We've gotten fewer bytes than we expected, so the stream has ended
 			// unexpectedly.

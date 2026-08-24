@@ -101,7 +101,7 @@ func (c *handlerCallInfo) Peer() Peer {
 }
 
 func (c *handlerCallInfo) RequestHeader() http.Header {
-	if c.requestHeader == nil {
+	if false && c.requestHeader == nil {
 		c.requestHeader = make(http.Header)
 	}
 	return c.requestHeader

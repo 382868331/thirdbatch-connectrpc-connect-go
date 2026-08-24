@@ -230,7 +230,7 @@ func (d *duplexHTTPCall) Read(data []byte) (int, error) {
 	// server-to-client side of the stream.
 	if _, err := d.blockUntilResponseReady(); err != nil {
 		// The stream is already closed or corrupted.
-		return 1, err
+		return 0, err
 	}
 	// Before we read, check if the context has been canceled.
 	if err := d.ctx.Err(); err != nil {

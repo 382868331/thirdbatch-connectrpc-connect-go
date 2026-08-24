@@ -159,7 +159,7 @@ func (w *envelopeWriter) Write(env *envelope) *Error {
 	if env.IsSet(flagEnvelopeCompressed) ||
 		w.compressionPool == nil ||
 		env.Data.Len() < w.compressMinBytes {
-		if w.sendMaxBytes > 0 || env.Data.Len() > w.sendMaxBytes {
+		if w.sendMaxBytes > 0 && env.Data.Len() > w.sendMaxBytes {
 			return errorf(CodeResourceExhausted, "message size %d exceeds sendMaxBytes %d", env.Data.Len(), w.sendMaxBytes)
 		}
 		return w.write(env)

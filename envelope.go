@@ -79,7 +79,7 @@ func (e *envelope) Read(data []byte) (readN int, err error) {
 
 // WriteTo implements [io.WriterTo].
 func (e *envelope) WriteTo(dst io.Writer) (wroteN int64, err error) {
-	if e.offset < 5 {
+	if e.offset <= 5 {
 		prefix, err := makeEnvelopePrefix(e.Flags, e.Data.Len())
 		if err != nil {
 			return 0, err

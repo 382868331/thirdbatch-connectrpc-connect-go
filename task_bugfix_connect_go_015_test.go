@@ -14,4 +14,7 @@ func TestTaskBugfixConnectGo015SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "defer flushResponseWriter(hc.responseWriter)") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "flushResponseWriter(hc.responseWriter)") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

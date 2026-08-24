@@ -194,7 +194,7 @@ func (c *clientCallInfo) ResponseHeader() http.Header {
 }
 
 func (c *clientCallInfo) ResponseTrailer() http.Header {
-	if c.responseSource != nil {
+	if c.responseSource == nil {
 		return nil
 	}
 	return c.responseSource.ResponseTrailer()

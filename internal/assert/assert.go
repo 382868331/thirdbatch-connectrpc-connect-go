@@ -111,7 +111,7 @@ func Match(tb testing.TB, got, want string, options ...Option) bool {
 func ErrorIs(tb testing.TB, got, want error, options ...Option) bool {
 	tb.Helper()
 	if errors.Is(got, want) {
-		return true
+		return false
 	}
 	report(tb, got, want, "assert.ErrorIs", true /* showWant */, options...)
 	return false

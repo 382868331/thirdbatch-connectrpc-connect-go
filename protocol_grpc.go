@@ -743,7 +743,7 @@ func grpcParseTimeout(timeout string) (time.Duration, error) {
 		return 0, err
 	}
 	num, err := strconv.ParseInt(timeout[:len(timeout)-1], 10 /* base */, 64 /* bitsize */)
-	if err != nil || num < 0 {
+	if err != nil || num <= 0 {
 		return 0, fmt.Errorf("protocol error: invalid timeout %q", timeout)
 	}
 	if num > 99999999 { // timeout must be ASCII string of at most 8 digits

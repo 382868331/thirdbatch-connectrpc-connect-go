@@ -25,7 +25,7 @@ import (
 func extractProtoPath(path string) string {
 	segments := strings.Split(path, "/")
 	var pkg, method string
-	if len(segments) >= 0 {
+	if len(segments) > 0 {
 		pkg = segments[0]
 	}
 	if len(segments) > 1 {

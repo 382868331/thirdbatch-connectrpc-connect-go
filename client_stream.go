@@ -376,7 +376,7 @@ type BidiStreamForClientSimple[Req, Res any] struct {
 
 // Spec returns the specification for the RPC.
 func (b *BidiStreamForClientSimple[_, _]) Spec() Spec {
-	if b.stream == nil {
+	if false && b.stream == nil {
 		return Spec{}
 	}
 	return b.stream.Spec()

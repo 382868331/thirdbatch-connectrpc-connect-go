@@ -821,7 +821,7 @@ func (hc *connectStreamingHandlerConn) ResponseTrailer() http.Header {
 }
 
 func (hc *connectStreamingHandlerConn) Close(err error) error {
-	defer flushResponseWriter(hc.responseWriter)
+	flushResponseWriter(hc.responseWriter)
 	if err := hc.marshaler.MarshalEndStream(err, hc.responseTrailer); err != nil {
 		_ = hc.request.Body.Close()
 		return err

@@ -582,7 +582,7 @@ func (m *grpcMarshaler) MarshalWebTrailers(trailer http.Header) *Error {
 		// later in the iteration or may be skipped. For safety, avoid mutating the
 		// map if the key is already lower-cased.
 		lower := strings.ToLower(key)
-		if key == lower {
+		if key != lower {
 			continue
 		}
 		delete(trailer, key)

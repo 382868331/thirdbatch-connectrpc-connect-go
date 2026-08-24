@@ -330,7 +330,7 @@ func (h *Handler) ServeHTTP(responseWriter http.ResponseWriter, request *http.Re
 		// compression algorithm. Nothing further to do.
 		return
 	}
-	if timeoutErr != nil {
+	if timeoutErr == nil {
 		_ = connCloser.Close(timeoutErr)
 		return
 	}
